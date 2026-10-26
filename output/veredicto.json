@@ -1,0 +1,1277 @@
+{
+  "fecha": "2026-10-26T21:34:29.053657+00:00",
+  "config": {
+    "name": "MOE CAIO — Comité de Evaluación",
+    "language": "es",
+    "minimum_passing_score": 80,
+    "conditional_score": 65,
+    "dimensions": [
+      {
+        "id": "estrategia",
+        "name": "Estrategia y alineación de negocio",
+        "weight": 20
+      },
+      {
+        "id": "roi",
+        "name": "Valor económico y ROI",
+        "weight": 15
+      },
+      {
+        "id": "arquitectura",
+        "name": "Arquitectura e ingeniería de IA",
+        "weight": 20
+      },
+      {
+        "id": "gobernanza",
+        "name": "Gobernanza, seguridad y riesgos",
+        "weight": 15
+      },
+      {
+        "id": "adopcion",
+        "name": "Personas y adopción",
+        "weight": 15
+      },
+      {
+        "id": "operacion",
+        "name": "Implementación, operación y métricas",
+        "weight": 15
+      }
+    ],
+    "experts": [
+      {
+        "id": "berjman",
+        "name": "Experto inspirado en Demian Berjman",
+        "specialty": "Estrategia tecnológica, escalabilidad, engineering leadership",
+        "lead": [
+          "estrategia"
+        ],
+        "secondary": [
+          "operacion"
+        ]
+      },
+      {
+        "id": "garcia",
+        "name": "Experto inspirado en Damián García",
+        "specialty": "Ingeniería de IA generativa, agentes, evaluaciones, LLMOps, confiabilidad",
+        "lead": [
+          "arquitectura"
+        ],
+        "secondary": [
+          "gobernanza"
+        ]
+      },
+      {
+        "id": "karlsson",
+        "name": "Experto inspirado en Matías Karlsson",
+        "specialty": "Producto, arquitectura, priorización, propuesta de valor y trade-offs",
+        "lead": [
+          "roi"
+        ],
+        "secondary": [
+          "arquitectura"
+        ]
+      },
+      {
+        "id": "ricchio",
+        "name": "Experto inspirado en Hernán Ricchio",
+        "specialty": "Cambio organizacional, liderazgo, talento, cultura y adopción",
+        "lead": [
+          "adopcion"
+        ],
+        "secondary": [
+          "estrategia"
+        ]
+      },
+      {
+        "id": "yusef",
+        "name": "Experto inspirado en Martín Yusef",
+        "specialty": "Factibilidad, procesos, entrega incremental, indicadores y operación",
+        "lead": [
+          "operacion"
+        ],
+        "secondary": [
+          "roi"
+        ]
+      },
+      {
+        "id": "martins",
+        "name": "Experto inspirado en Ulises Martins",
+        "specialty": "Gobernanza CAIO, riesgo empresarial, valor de negocio y defensa ejecutiva",
+        "lead": [
+          "gobernanza"
+        ],
+        "secondary": [
+          "estrategia",
+          "roi"
+        ]
+      }
+    ]
+  },
+  "archivos": [
+    {
+      "path": "Anexos_CAIO vf.docx",
+      "sha256": "fb297c19c7376246b72ed7d2ef976c1851353ec83265afa5be320afaf2365018",
+      "chars": 46165
+    },
+    {
+      "path": "FieldOps_IA_modelo_financiero vf.xlsx",
+      "sha256": "6b032ca9025072fa41a498b7bd0f22645b905b3f79c20a5e012607832e7a89a0",
+      "chars": 74952
+    },
+    {
+      "path": "FieldOps_IA_Plan_Maestro_CAIO vf.pdf",
+      "sha256": "92a56a7c20fd854596e887403ec01da5213dedee02d25d7b62a75980840c7f6c",
+      "chars": 54299
+    }
+  ],
+  "advertencias": [],
+  "metricas": {
+    "puntajes_dimension": {
+      "estrategia": 5.0,
+      "roi": 5.0,
+      "arquitectura": 5.0,
+      "gobernanza": 5.0,
+      "adopcion": 4.83,
+      "operacion": 5.0
+    },
+    "evaluadores_por_dimension": {
+      "estrategia": 6,
+      "roi": 5,
+      "arquitectura": 5,
+      "gobernanza": 6,
+      "adopcion": 6,
+      "operacion": 6
+    },
+    "puntaje_sobre_100": 99.49,
+    "puntaje_parcial_no_comparable": 99.49,
+    "dimensiones_sin_calificacion": [],
+    "vetos_propuestos_no_ratificados": []
+  },
+  "revisiones": [
+    {
+      "experto": "Demian Berjman (inspirado) – Estrategia tecnológica y escalabilidad",
+      "posicion": "favorable",
+      "resumen": "El Plan Maestro CAIO para Austral Conecta S.A. presenta una estrategia integral, madura y defendible, con foco en resultados operativos, métricas claras, gobierno robusto y un modelo financiero trazable y sensible. El caso de negocio es sólido, la arquitectura es escalable y el gobierno de IA está alineado con mejores prácticas. El roadmap es realista y los riesgos están gestionados con escenarios y decisiones preacordadas. El plan de people y cultura es explícito y viable. No se identifican bloqueos graves ni inconsistencias mayores.",
+      "apoyos": [
+        {
+          "afirmacion": "La estrategia está claramente definida, con transición de pilotos aislados a un dominio a escala, sponsors y co-dueños, y un roadmap de madurez CAIO 2.0.",
+          "justificacion": "El plan parte de un diagnóstico realista (nivel 2 de madurez), define aliados, condicionados y afectados, y establece metas de madurez y valor medido contra grupo de control.",
+          "evidencia_ids": [
+            "D0026",
+            "D0027"
+          ]
+        },
+        {
+          "afirmacion": "El modelo financiero es exhaustivo, trazable y sensible, con ROI, VAN, TIR, payback y análisis de sensibilidad y escenarios.",
+          "justificacion": "Todas las cifras están respaldadas por un modelo único, con supuestos explícitos y sensibilidad sobre variables críticas (triage, first-time fix, WACC, inversión).",
+          "evidencia_ids": [
+            "D0011",
+            "D0012",
+            "D0013",
+            "D0024",
+            "D0025",
+            "D0034"
+          ]
+        },
+        {
+          "afirmacion": "La arquitectura es modular, escalable y segura, con integración sobre sistemas existentes y control de autonomía de la IA.",
+          "justificacion": "La solución se monta sobre el FSM actual, usa capas separadas, opciones tipadas, registro inmutable y mecanismos de fallback y control de reglas.",
+          "evidencia_ids": [
+            "D0031"
+          ]
+        },
+        {
+          "afirmacion": "El gobierno y la gestión de riesgos son robustos, con comité de IA, CISO con veto, matriz de decisión y grupo de control permanente.",
+          "justificacion": "El comité de IA tiene representación de todos los C-levels relevantes, el CISO firma cada evaluación de impacto y los riesgos tienen controles y dueños claros.",
+          "evidencia_ids": [
+            "D0032",
+            "D0033"
+          ]
+        },
+        {
+          "afirmacion": "El roadmap de 12 meses es detallado, con gates medibles, dependencias explícitas y criterios de éxito técnico, financiero y cultural.",
+          "justificacion": "Cada trimestre tiene hitos, gates y criterios claros; el gate de Q2 condiciona la liberación de fondos y el avance depende de métricas objetivas.",
+          "evidencia_ids": [
+            "D0035"
+          ]
+        },
+        {
+          "afirmacion": "El plan de people y cultura es explícito, con acuerdo gremial, roles nuevos, formación y gestión del cambio diferenciada para propios y terceros.",
+          "justificacion": "No hay despidos propios, la transición de contratistas es gradual y negociada, y la adopción se mide y escala por calidad y satisfacción.",
+          "evidencia_ids": [
+            "D0033"
+          ]
+        },
+        {
+          "afirmacion": "La defensa ante el board es clara, con decisión explícita, objeciones anticipadas y evidencia trazable.",
+          "justificacion": "La presentación pide tres decisiones concretas, cuantifica el costo de demorar y anticipa escenarios y respuestas.",
+          "evidencia_ids": [
+            "D0036"
+          ]
+        }
+      ],
+      "objeciones": [
+        {
+          "afirmacion": "La dependencia del gate de Q2 para liberar el tramo 2 puede generar cuellos de botella si la integración de telemetría o la adopción del copiloto se retrasa.",
+          "severidad": "media",
+          "impacto": "Podría demorar el despliegue completo y afectar el VAN y el payback.",
+          "recomendacion": "Definir planes de contingencia más detallados para retrasos en integración y adopción, y explicitar triggers de escalamiento temprano.",
+          "evidencia_ids": [
+            "D0035",
+            "D0024"
+          ]
+        },
+        {
+          "afirmacion": "El plan asume que la reducción de técnicos de terceros será absorbida sin conflicto, pero el impacto contractual y operativo podría ser mayor si la transición no es bien gestionada.",
+          "severidad": "media",
+          "impacto": "Riesgo de resistencia o litigios de contratistas, afectando la continuidad operativa.",
+          "recomendacion": "Monitorear de cerca la transición y preparar cláusulas de salida y soporte para contratistas, con comunicación y acompañamiento reforzados.",
+          "evidencia_ids": [
+            "D0033"
+          ]
+        },
+        {
+          "afirmacion": "El modelo financiero depende fuertemente de la calidad de los datos de campo y de la efectividad del triage y first-time fix.",
+          "severidad": "media",
+          "impacto": "Si la calidad de datos no mejora o los modelos no alcanzan los umbrales, el ahorro real podría ser menor.",
+          "recomendacion": "Asegurar un plan de mejora de calidad de datos y monitoreo de KPIs desde el inicio, con alertas tempranas y refuerzo de curadores.",
+          "evidencia_ids": [
+            "D0012",
+            "D0035"
+          ]
+        }
+      ],
+      "puntajes": {
+        "estrategia": 5.0,
+        "roi": 5.0,
+        "arquitectura": 5.0,
+        "gobernanza": 5.0,
+        "adopcion": 5.0,
+        "operacion": 5.0
+      },
+      "preguntas_defensa": [
+        "¿Qué acciones tomarán si la integración de telemetría o la adopción del copiloto no alcanzan los umbrales en Q2?",
+        "¿Cómo se gestionará la resistencia de los contratistas ante la reducción de volumen y el cambio contractual?",
+        "¿Qué mecanismos aseguran la mejora continua de la calidad de datos y la efectividad del triage?",
+        "¿Cómo se garantiza la trazabilidad y la auditoría de las decisiones automatizadas ante un reclamo o incidente?",
+        "¿Qué criterios se usarán para decidir la expansión a otros dominios tras el primer año?"
+      ],
+      "datos_faltantes": [],
+      "veto_propuesto": {
+        "activo": false,
+        "causa": "",
+        "evidencia_ids": []
+      },
+      "confianza": "alta",
+      "expert_id": "berjman"
+    },
+    {
+      "experto": "Damián García (inspirado) – Evaluación de arquitectura y gobernanza CAIO",
+      "posicion": "favorable",
+      "resumen": "El Plan Maestro CAIO de Austral Conecta S.A. presenta una arquitectura técnica robusta, alineada con los principios de madurez CAIO 2.0, y un modelo de gobernanza claro y defendible. La solución integra capas bien definidas sobre sistemas existentes, con separación de responsabilidades, trazabilidad, control de autonomía y mecanismos de contingencia. El gobierno de IA está institucionalizado mediante un comité con roles, vetos y derechos de decisión explícitos. El modelo financiero es trazable, con escenarios y sensibilidad. El plan muestra integración entre arquitectura, gobierno, estrategia y operación, y anticipa riesgos y objeciones. No se detectan bloqueos graves ni inconsistencias estructurales.",
+      "apoyos": [
+        {
+          "afirmacion": "La arquitectura técnica está claramente definida en capas (canales, agentes/modelos, datos, plataforma/control), se integra sobre el FSM actual sin reemplazar el core y contempla fallback multiproveedor y respaldo ML+reglas.",
+          "justificacion": "Esto permite escalar a nuevos dominios, reduce riesgos de vendor lock-in y facilita la trazabilidad y el monitoreo.",
+          "evidencia_ids": [
+            "D0031",
+            "D0032",
+            "D0029"
+          ]
+        },
+        {
+          "afirmacion": "El gobierno de IA está institucionalizado: comité de IA con miembros, vetos y cadencia definidos; matriz de decisión y RACI claros; derechos de autonomía y escalera de control bien documentados.",
+          "justificacion": "Esto asegura accountability, control de riesgos y alineación con los C-levels y el marco legal.",
+          "evidencia_ids": [
+            "D0032",
+            "D0033",
+            "D0031"
+          ]
+        },
+        {
+          "afirmacion": "La arquitectura contempla guardrails técnicos y de negocio: ningún modelo generativo decide solo, las decisiones críticas pasan por reglas versionadas y/o humanos, y todo queda registrado en un sistema inmutable.",
+          "justificacion": "Esto mitiga riesgos de autonomía excesiva, errores de IA y cumplimiento regulatorio.",
+          "evidencia_ids": [
+            "D0031",
+            "D0032"
+          ]
+        },
+        {
+          "afirmacion": "El modelo financiero y los escenarios están trazados a supuestos explícitos, con sensibilidad y decisiones preacordadas ante desvíos.",
+          "justificacion": "Permite defender el caso ante el board y el CFO, y ajustar el roadmap según resultados medibles.",
+          "evidencia_ids": [
+            "D0034",
+            "D0036",
+            "D0024",
+            "D0025"
+          ]
+        }
+      ],
+      "objeciones": [
+        {
+          "afirmacion": "La interoperabilidad futura con otros dominios depende de la calidad de las APIs del FSM y la integración de datos, que aunque mencionada, podría requerir mayor detalle técnico para asegurar la portabilidad y escalabilidad real.",
+          "severidad": "media",
+          "impacto": "Podría limitar la expansión a nuevos dominios o la integración con sistemas externos si no se gestiona proactivamente.",
+          "recomendacion": "Incluir en los anexos técnicos un assessment de APIs y un plan de refuerzo de integraciones críticas para asegurar la escalabilidad multi-dominio.",
+          "evidencia_ids": [
+            "D0031",
+            "D0032"
+          ]
+        },
+        {
+          "afirmacion": "El control de versiones y la gobernanza de modelos (MLOps) están descriptos, pero falta evidencia de métricas de drift, rollback y auditoría de modelos en producción más allá del reentrenamiento mensual.",
+          "severidad": "media",
+          "impacto": "Riesgo de degradación de modelos o falta de explicabilidad ante auditorías regulatorias o incidentes.",
+          "recomendacion": "Agregar métricas de drift, procedimientos de rollback y reporting de auditoría de modelos en los anexos de operación/MLOps.",
+          "evidencia_ids": [
+            "D0031"
+          ]
+        },
+        {
+          "afirmacion": "La gestión de dependencias técnicas (por ejemplo, integración de telemetría, inventario) está mencionada en el roadmap, pero no se detallan planes de contingencia ante retrasos o fallas de integración.",
+          "severidad": "baja",
+          "impacto": "Podría afectar el cumplimiento de los hitos técnicos y la liberación de fondos en los gates.",
+          "recomendacion": "Incluir un plan de contingencia técnica para las integraciones críticas en el roadmap o anexos.",
+          "evidencia_ids": [
+            "D0035"
+          ]
+        }
+      ],
+      "puntajes": {
+        "estrategia": 5.0,
+        "roi": 5.0,
+        "arquitectura": 5.0,
+        "gobernanza": 5.0,
+        "adopcion": 5.0,
+        "operacion": 5.0
+      },
+      "preguntas_defensa": [
+        "¿Cómo se asegura la escalabilidad de la arquitectura para nuevos dominios más allá de la operación de campo?",
+        "¿Qué mecanismos de auditoría y rollback existen para los modelos de IA en producción ante un incidente?",
+        "¿Cómo se gestiona la dependencia de la calidad de datos y APIs del FSM en la expansión futura?",
+        "¿Qué planes de contingencia existen si la integración de telemetría o inventario se retrasa?",
+        "¿Cómo se asegura la trazabilidad y explicabilidad de cada decisión automatizada ante un reclamo o auditoría?"
+      ],
+      "datos_faltantes": [
+        "Detalle técnico de APIs y plan de refuerzo de integraciones críticas.",
+        "Métricas de drift y procedimientos de rollback/auditoría de modelos en producción.",
+        "Planes de contingencia técnica ante fallas de integración."
+      ],
+      "veto_propuesto": {
+        "activo": false,
+        "causa": "",
+        "evidencia_ids": []
+      },
+      "confianza": "alta",
+      "expert_id": "garcia"
+    },
+    {
+      "experto": "Matías Karlsson (inspirado) – Producto, arquitectura y ROI",
+      "posicion": "favorable",
+      "resumen": "El Plan Maestro CAIO para Austral Conecta S.A. presenta un caso de negocio robusto, con modelo financiero trazable, arquitectura alineada a madurez CAIO 2.0, gestión de riesgos con escenarios y decisiones preacordadas, y una propuesta de valor clara tanto para la empresa como para el cliente. El ROI es defendible, con supuestos explícitos y sensibilidad analizada. La arquitectura prioriza la integración sin riesgos al core, con control de autonomía y gobierno efectivo. El roadmap es realista, con gates medibles y criterios de éxito claros. El plan de personas y cultura es sólido, anticipando resistencias y asegurando adopción. No se identifican red flags críticos. La presentación cumple con los criterios de claridad, síntesis y trazabilidad exigidos.",
+      "apoyos": [
+        {
+          "afirmacion": "El modelo financiero es único, trazable y defendible ante el CFO, con supuestos explícitos y sensibilidad.",
+          "justificacion": "El modelo financiero detalla inversión, beneficios, VAN, TIR, payback y escenarios, con supuestos documentados y sensibilidad sobre variables clave (triage, first-time fix, costo por visita, WACC, etc.). El ROI acumulado es positivo desde Q1 2028, el VAN a 5 años es USD 21,0 M (antes de impuestos), TIR 276%, y el payback ocurre en Q1 2028. El modelo incluye escenarios pesimista, base y optimista, con decisiones asociadas y costo de demorar explícito.",
+          "evidencia_ids": [
+            "D0011",
+            "D0012",
+            "D0013",
+            "D0014",
+            "D0015",
+            "D0016",
+            "D0017",
+            "D0018",
+            "D0019",
+            "D0020",
+            "D0021",
+            "D0022",
+            "D0023",
+            "D0024",
+            "D0025",
+            "D0026",
+            "D0027",
+            "D0028",
+            "D0029",
+            "D0030",
+            "D0031",
+            "D0032",
+            "D0033",
+            "D0034",
+            "D0035",
+            "D0036"
+          ]
+        },
+        {
+          "afirmacion": "La arquitectura es modular, segura y alineada a madurez CAIO 2.0, con integración sobre sistemas existentes y control de autonomía.",
+          "justificacion": "La solución se monta sobre el FSM actual, sin reemplazar el core, con cuatro capas (canales, agentes/modelos, datos, plataforma/control). La IA nunca decide sola en casos críticos; la autonomía está escalonada y controlada por el comité de IA, con veto del CISO. El flujo de decisión es auditable y versionado, con registro inmutable. La arquitectura soporta escalabilidad y portabilidad a otros dominios.",
+          "evidencia_ids": [
+            "D0026",
+            "D0027",
+            "D0028",
+            "D0029",
+            "D0031",
+            "D0032",
+            "D0033"
+          ]
+        },
+        {
+          "afirmacion": "El roadmap de 12 meses es realista, con gates medibles y criterios de éxito claros en lo técnico, financiero y cultural.",
+          "justificacion": "El roadmap trimestral define hitos técnicos, financieros y culturales, con gates que condicionan la liberación de fondos al cumplimiento de métricas objetivas (ej. triage ≥ 20%, copiloto ≥ 60%, NPS, first-time fix, etc.). Cada gate tiene criterios y decisiones preacordadas según el escenario. El plan prevé la transición de contratistas y la gestión del cambio.",
+          "evidencia_ids": [
+            "D0026",
+            "D0027",
+            "D0028",
+            "D0029",
+            "D0030",
+            "D0035",
+            "D0036"
+          ]
+        },
+        {
+          "afirmacion": "La gestión de riesgos es madura, con escenarios, gatillos y decisiones asociadas, y costo de demorar cuantificado.",
+          "justificacion": "El plan presenta tres escenarios (pesimista, base, optimista) con probabilidades, VAN, TIR y payback, y detalla los gatillos cuantitativos y las decisiones preacordadas para cada desvío. El costo de no actuar está explícito (USD 0,7 M por mes de demora).",
+          "evidencia_ids": [
+            "D0026",
+            "D0027",
+            "D0028",
+            "D0029",
+            "D0035",
+            "D0036"
+          ]
+        },
+        {
+          "afirmacion": "El plan de personas y cultura es sólido, con acuerdos gremiales, roles nuevos y gestión del cambio estructurada.",
+          "justificacion": "No hay despidos en la planta propia; la reducción de volumen se absorbe en contratistas. Se crean roles de curador y despachador supervisor, con formación y certificación. El acuerdo gremial se firma en Q1 y la adopción se mide con métricas objetivas. El plan prevé la transición de contratistas y la integración sin doble estándar.",
+          "evidencia_ids": [
+            "D0032",
+            "D0033"
+          ]
+        }
+      ],
+      "objeciones": [
+        {
+          "afirmacion": "La dependencia del éxito del gate de Q2 es crítica: si el triage no alcanza el 20% o la adopción del copiloto es baja, el tramo 2 no se libera y el beneficio se reduce.",
+          "severidad": "alta",
+          "impacto": "El retorno financiero y la captura de valor dependen de lograr adopción y efectividad en el triage. Si no se cumplen los criterios, el plan se frena y el VAN cae al escenario pesimista.",
+          "recomendacion": "Reforzar el plan de adopción y monitoreo temprano, y prever acciones de mitigación adicionales si la adopción o la calidad del triage no alcanzan los umbrales.",
+          "evidencia_ids": [
+            "D0026",
+            "D0027",
+            "D0028",
+            "D0029",
+            "D0035",
+            "D0036"
+          ]
+        },
+        {
+          "afirmacion": "El modelo financiero asume que el costo por visita y la estructura de contratistas se mantienen estables; cambios regulatorios o de mercado podrían afectar el ROI.",
+          "severidad": "media",
+          "impacto": "Si el costo por visita baja o la estructura de contratistas cambia por factores externos, el ahorro neto y el VAN pueden ser menores.",
+          "recomendacion": "Monitorear activamente el entorno regulatorio y de mercado, y actualizar el modelo financiero ante cambios relevantes.",
+          "evidencia_ids": [
+            "D0012",
+            "D0013",
+            "D0025"
+          ]
+        },
+        {
+          "afirmacion": "El plan cultural y de upskilling es ambicioso y requiere fuerte alineación con RR.HH. y el gremio para evitar resistencia.",
+          "severidad": "media",
+          "impacto": "Si la formación y la gestión del cambio no logran la adopción esperada, puede haber demoras o menor captura de valor.",
+          "recomendacion": "Asegurar recursos y seguimiento dedicado al plan de cambio, con pulso frecuente de clima y adopción, y ajustes ágiles.",
+          "evidencia_ids": [
+            "D0032",
+            "D0033"
+          ]
+        }
+      ],
+      "puntajes": {
+        "estrategia": 5.0,
+        "roi": 5.0,
+        "arquitectura": 5.0,
+        "gobernanza": 5.0,
+        "adopcion": 5.0,
+        "operacion": 5.0
+      },
+      "preguntas_defensa": [
+        "¿Qué acciones específicas tomarán si la adopción del copiloto o la efectividad del triage no alcanzan los umbrales del gate de Q2?",
+        "¿Cómo se actualizará el modelo financiero si el costo por visita o la estructura de contratistas cambia por factores externos?",
+        "¿Qué mecanismos aseguran la trazabilidad y la auditoría de las decisiones de la IA en caso de reclamos regulatorios o de clientes?",
+        "¿Cómo se medirá y reportará el impacto cultural y de clima durante la transición, y qué acciones están previstas ante resistencia?",
+        "¿Qué criterios se usarán para decidir la escalabilidad a otros dominios tras el primer año?"
+      ],
+      "datos_faltantes": [],
+      "veto_propuesto": {
+        "activo": false,
+        "causa": "",
+        "evidencia_ids": []
+      },
+      "confianza": "alta",
+      "expert_id": "karlsson"
+    },
+    {
+      "experto": "Hernán Ricchio (inspirado) – Evaluación de Adopción y Estrategia CAIO",
+      "posicion": "favorable",
+      "resumen": "El Plan Maestro CAIO para Austral Conecta S.A. presenta una propuesta robusta y trazable en materia de adopción, con mecanismos claros de gestión del cambio, métricas de adopción, involucramiento sindical y transición de contratistas. El enfoque en la adopción es integral, abarcando tanto la dimensión cultural como la operacional, con gates medibles y criterios explícitos para avanzar. El plan también integra la estrategia con la arquitectura, gobierno y modelo financiero, alineando incentivos y gestionando riesgos de manera proactiva. Se identifican oportunidades menores de mejora en la granularidad de algunos indicadores de clima y en la explicitación de mecanismos de feedback continuo, pero no afectan la solidez general del enfoque.",
+      "apoyos": [
+        {
+          "afirmacion": "El plan de adopción es explícito, con metas cuantitativas (ej. copiloto ≥ 60% en Q2, ≥ 80% en Q4), gates culturales y roadmap de upskilling.",
+          "justificacion": "Se establecen metas de uso del copiloto y satisfacción interna, con gates trimestrales que condicionan la liberación de fondos y el avance del proyecto.",
+          "evidencia_ids": [
+            "D0033",
+            "D0035",
+            "D0029",
+            "D0032"
+          ]
+        },
+        {
+          "afirmacion": "Gestión del cambio y alineación sindical están integradas desde el inicio, con acuerdo gremial firmado antes del gate de Q1 y sin despidos de planta propia.",
+          "justificacion": "El acuerdo con el gremio es condición de avance, la IA no se usa para evaluar desempeño individual y se crean nuevos roles con formación paga.",
+          "evidencia_ids": [
+            "D0033",
+            "D0032",
+            "D0029"
+          ]
+        },
+        {
+          "afirmacion": "El plan contempla la transición de contratistas, con comunicación anticipada, cambio contractual y acceso a herramientas y formación.",
+          "justificacion": "Se detalla el proceso de transición de 600 a 425 técnicos equivalentes, con aviso de 6 meses y alineación de incentivos por calidad.",
+          "evidencia_ids": [
+            "D0033",
+            "D0032",
+            "D0029"
+          ]
+        },
+        {
+          "afirmacion": "La adopción se mide y se gestiona con feedback quincenal, red de champions y pulso mensual de clima.",
+          "justificacion": "El método compartido incluye pilotos mixtos, Academia IA, feedback y escalado por adopción y calidad.",
+          "evidencia_ids": [
+            "D0033",
+            "D0032"
+          ]
+        },
+        {
+          "afirmacion": "La estrategia está alineada con la adopción: el roadmap técnico, financiero y cultural avanza en paralelo y los gates son multidimensionales.",
+          "justificacion": "El gate de Q2 exige volumen, calidad, experiencia, adopción y control de costos, todos medidos contra grupo de control.",
+          "evidencia_ids": [
+            "D0035",
+            "D0032",
+            "D0029"
+          ]
+        }
+      ],
+      "objeciones": [
+        {
+          "afirmacion": "La medición de clima y satisfacción interna podría beneficiarse de mayor granularidad y explicitación de mecanismos de acción ante resistencia persistente.",
+          "severidad": "media",
+          "impacto": "Podría limitar la capacidad de respuesta rápida ante focos de resistencia o fatiga de cambio en zonas específicas.",
+          "recomendacion": "Incorporar indicadores de clima por zona y protocolos de intervención rápida ante desvíos, así como ejemplos de acciones correctivas.",
+          "evidencia_ids": [
+            "D0033",
+            "D0032"
+          ]
+        },
+        {
+          "afirmacion": "El feedback continuo de los técnicos y contratistas, aunque mencionado, podría detallarse más en cuanto a cómo se incorporan las mejoras propuestas.",
+          "severidad": "baja",
+          "impacto": "Riesgo menor de que las sugerencias de campo no se traduzcan en mejoras operativas ágiles.",
+          "recomendacion": "Explicitar el ciclo de vida de las propuestas de mejora y su integración en el roadmap.",
+          "evidencia_ids": [
+            "D0033"
+          ]
+        }
+      ],
+      "puntajes": {
+        "estrategia": 5.0,
+        "roi": null,
+        "arquitectura": null,
+        "gobernanza": 5.0,
+        "adopcion": 5.0,
+        "operacion": 5.0
+      },
+      "preguntas_defensa": [
+        "¿Cómo se gestionará la resistencia si el pulso de clima detecta zonas con baja adopción o insatisfacción persistente?",
+        "¿Qué mecanismos existen para asegurar que las sugerencias de mejora de los técnicos se implementen de manera ágil?",
+        "¿Cómo se mantendrá la motivación y el upskilling de los técnicos propios y contratistas más allá del primer año?",
+        "¿Qué acciones están previstas si la adopción del copiloto no alcanza el 60% en Q2?",
+        "¿Cómo se asegura la equidad en la transición de contratistas y la alineación de incentivos?"
+      ],
+      "datos_faltantes": [
+        "Detalle de protocolos de intervención ante focos de resistencia persistente.",
+        "Ciclo de vida y trazabilidad de las propuestas de mejora provenientes del campo.",
+        "Indicadores de clima y satisfacción interna desagregados por zona o segmento."
+      ],
+      "veto_propuesto": {
+        "activo": false,
+        "causa": "",
+        "evidencia_ids": []
+      },
+      "confianza": "alta",
+      "expert_id": "ricchio"
+    },
+    {
+      "experto": "Martín Yusef (inspirado) – Evaluador de operación y ROI CAIO",
+      "posicion": "favorable",
+      "resumen": "El plan maestro CAIO para Austral Conecta S.A. presenta un modelo operativo robusto, con entregas incrementales, criterios de éxito claros, control de riesgos y un modelo financiero defendible. La operación está diseñada para pasar de pilotos a producción con métricas, gates y accountability. El ROI es sólido y el plan contempla escenarios, sensibilidad y decisiones preacordadas. Se identifican algunos riesgos menores en la adopción y la dependencia de variables críticas, pero el diseño de control y los mecanismos de ajuste son adecuados.",
+      "apoyos": [
+        {
+          "afirmacion": "El plan operativo está detallado trimestre a trimestre, con gates medibles y criterios de éxito técnico, financiero y cultural.",
+          "justificacion": "El roadmap de 12 meses especifica hitos, dependencias, gates y criterios de avance, incluyendo métricas de adopción, calidad y resultados financieros, con liberación de fondos atada a cumplimiento (gate de Q2).",
+          "evidencia_ids": [
+            "D0035",
+            "D0034",
+            "D0033",
+            "D0032",
+            "D0029",
+            "D0028",
+            "D0027",
+            "D0026",
+            "D0015",
+            "D0014",
+            "D0013",
+            "D0012",
+            "D0011",
+            "D0002",
+            "D0001"
+          ]
+        },
+        {
+          "afirmacion": "El modelo financiero es único, trazable y defendible ante el CFO, con supuestos explícitos y sensibilidad.",
+          "justificacion": "Todas las cifras del caso de negocio, VAN, TIR, payback y sensibilidad están documentadas y trazadas a un único modelo financiero, con supuestos validados y escenarios de riesgo.",
+          "evidencia_ids": [
+            "D0034",
+            "D0033",
+            "D0032",
+            "D0029",
+            "D0028",
+            "D0027",
+            "D0026",
+            "D0015",
+            "D0014",
+            "D0013",
+            "D0012",
+            "D0011",
+            "D0002",
+            "D0001"
+          ]
+        },
+        {
+          "afirmacion": "La operación contempla accountability, métricas, guardrails y coordinación con C-levels.",
+          "justificacion": "El comité de IA, la matriz RACI, la certificación de resultados por Control de Gestión bajo el CFO y la coordinación con COO, CISO y RR.HH. aseguran accountability y control cruzado.",
+          "evidencia_ids": [
+            "D0033",
+            "D0032",
+            "D0029",
+            "D0028",
+            "D0027",
+            "D0026",
+            "D0015",
+            "D0014",
+            "D0013",
+            "D0012",
+            "D0011",
+            "D0002",
+            "D0001"
+          ]
+        },
+        {
+          "afirmacion": "El plan prevé escenarios de riesgo, decisiones preacordadas y mecanismos de ajuste.",
+          "justificacion": "Se definen tres escenarios (pesimista, base, optimista) con gatillos cuantitativos, decisiones asociadas y responsables claros, minimizando la exposición y asegurando reacción temprana.",
+          "evidencia_ids": [
+            "D0036",
+            "D0035",
+            "D0034",
+            "D0033",
+            "D0032",
+            "D0029",
+            "D0028",
+            "D0027",
+            "D0026",
+            "D0015",
+            "D0014",
+            "D0013",
+            "D0012",
+            "D0011",
+            "D0002",
+            "D0001"
+          ]
+        },
+        {
+          "afirmacion": "La entrega incremental y la medición de valor están integradas en la operación.",
+          "justificacion": "Cada gate trimestral exige evidencia de valor (ahorro, calidad, adopción) contra grupo de control, con liberación de fondos y avance atados a resultados.",
+          "evidencia_ids": [
+            "D0035",
+            "D0034",
+            "D0033",
+            "D0032",
+            "D0029",
+            "D0028",
+            "D0027",
+            "D0026",
+            "D0015",
+            "D0014",
+            "D0013",
+            "D0012",
+            "D0011",
+            "D0002",
+            "D0001"
+          ]
+        }
+      ],
+      "objeciones": [
+        {
+          "afirmacion": "El éxito operativo depende fuertemente de la adopción del copiloto y del first-time fix.",
+          "severidad": "media",
+          "impacto": "Si la adopción o el first-time fix no alcanzan los umbrales, el beneficio neto y el ROI pueden reducirse significativamente, como muestra la sensibilidad.",
+          "recomendacion": "Reforzar el monitoreo de adopción y la gestión del cambio, y prever acciones de refuerzo rápido si los indicadores se desvían en Q2/Q3.",
+          "evidencia_ids": [
+            "D0035",
+            "D0034",
+            "D0033",
+            "D0032",
+            "D0029",
+            "D0028",
+            "D0027",
+            "D0026",
+            "D0015",
+            "D0014",
+            "D0013",
+            "D0012",
+            "D0011",
+            "D0002",
+            "D0001"
+          ]
+        },
+        {
+          "afirmacion": "La reducción de técnicos de terceros puede generar resistencia o problemas contractuales.",
+          "severidad": "baja",
+          "impacto": "Si la transición no se gestiona bien, puede haber conflictos con contratistas o pérdida de calidad en el servicio.",
+          "recomendacion": "Asegurar la comunicación temprana y la negociación de contratos por resultado, con incentivos alineados y seguimiento de calidad.",
+          "evidencia_ids": [
+            "D0033",
+            "D0032",
+            "D0029",
+            "D0028",
+            "D0027",
+            "D0026",
+            "D0015",
+            "D0014",
+            "D0013",
+            "D0012",
+            "D0011",
+            "D0002",
+            "D0001"
+          ]
+        }
+      ],
+      "puntajes": {
+        "estrategia": 5.0,
+        "roi": 5.0,
+        "arquitectura": 5.0,
+        "gobernanza": 5.0,
+        "adopcion": 5.0,
+        "operacion": 5.0
+      },
+      "preguntas_defensa": [
+        "¿Qué acciones específicas están previstas si la adopción del copiloto o el first-time fix no alcanzan los umbrales en Q2/Q3?",
+        "¿Cómo se gestionará la transición contractual y operativa con los contratistas para evitar conflictos y asegurar la calidad?",
+        "¿Qué mecanismos aseguran que el grupo de control y la certificación de resultados sean independientes y auditables?",
+        "¿Cómo se prevé escalar la plataforma a otros dominios después del primer año, manteniendo la gobernanza y el control de valor?",
+        "¿Qué aprendizajes de los pilotos previos se incorporaron para evitar los errores de fragmentación y falta de accountability?"
+      ],
+      "datos_faltantes": [],
+      "veto_propuesto": {
+        "activo": false,
+        "causa": "",
+        "evidencia_ids": []
+      },
+      "confianza": "alta",
+      "expert_id": "yusef"
+    },
+    {
+      "experto": "Ulises Martins (inspirado) – Evaluador CAIO en gobernanza, riesgo y valor de negocio",
+      "posicion": "favorable",
+      "resumen": "El Plan Maestro CAIO de Austral Conecta S.A. presenta un enfoque de gobernanza robusto, con roles, derechos de decisión y mecanismos de control claramente definidos, alineados con las mejores prácticas CAIO 2.0. El modelo financiero es trazable, defendible y contempla escenarios, sensibilidad y contingencias. El roadmap de 12 meses integra hitos técnicos, financieros y culturales, con gates medibles y criterios de éxito explícitos. La gestión de riesgos es proactiva, con decisiones preacordadas y controles efectivos. El valor para la empresa y el cliente está cuantificado y sustentado en evidencia. Se recomienda fortalecer la comunicación de métricas de impacto cultural y asegurar la continuidad de la trazabilidad en la ejecución.",
+      "apoyos": [
+        {
+          "afirmacion": "Gobernanza CAIO sólida: comité de IA con roles, derechos de veto, matriz RACI y escalera de autonomía bien definidos.",
+          "justificacion": "El comité de IA está presidido por el CAIO, con voto de CEO, COO, CFO, CTO/CIO y Atención al Cliente, y veto del CISO. Las decisiones clave (plan, autonomía, reglas, acuerdos gremiales) tienen responsables y aprobadores claros. La escalera de autonomía y la matriz de decisión por caso aseguran accountability y control de riesgo.",
+          "evidencia_ids": [
+            "D0032",
+            "D0033",
+            "D0001",
+            "D0003",
+            "D0005",
+            "D0026",
+            "D0027"
+          ]
+        },
+        {
+          "afirmacion": "Modelo financiero defendible y trazable, con ROI, VAN, TIR, payback y sensibilidad explícitos.",
+          "justificacion": "El modelo financiero único, alineado a los anexos y slides, detalla supuestos, flujos trimestrales, escenarios (base, pesimista, optimista), sensibilidad a variables críticas y costo de demorar. El ROI acumulado es positivo desde Q1 2028, el VAN a 5 años es USD 21 M y la TIR supera el 270%.",
+          "evidencia_ids": [
+            "D0011",
+            "D0012",
+            "D0013",
+            "D0026",
+            "D0034",
+            "D0024",
+            "D0025"
+          ]
+        },
+        {
+          "afirmacion": "Roadmap de 12 meses con gates medibles y criterios de éxito técnico, financiero y cultural.",
+          "justificacion": "El roadmap trimestral integra hitos técnicos (integraciones, copiloto, despacho), financieros (inversión, beneficio, neto acumulado) y culturales (acuerdo gremial, champions, formación, contratos con contratistas). Los gates (especialmente Q2) tienen condiciones cuantitativas y consecuencias preacordadas.",
+          "evidencia_ids": [
+            "D0035",
+            "D0026",
+            "D0027",
+            "D0001",
+            "D0008"
+          ]
+        },
+        {
+          "afirmacion": "Gestión de riesgos y escenarios con decisiones asociadas y controles efectivos.",
+          "justificacion": "Se presentan tres escenarios con probabilidades, VAN, TIR y payback, y gatillos cuantitativos para cada uno. Las respuestas a desvíos están decididas antes de ejecutar. Los controles incluyen grupo de control permanente, conciliación con facturas y certificación externa.",
+          "evidencia_ids": [
+            "D0036",
+            "D0024",
+            "D0025",
+            "D0001",
+            "D0011"
+          ]
+        },
+        {
+          "afirmacion": "Integración de estrategia, arquitectura, gobierno, seguridad, people plan y finanzas.",
+          "justificacion": "El plan cubre los cinco bloques obligatorios, con arquitectura modular, gobierno y seguridad alineados a regulaciones, plan de people y cultura con acuerdos gremiales y upskilling, y modelo financiero defendible ante el CFO.",
+          "evidencia_ids": [
+            "D0026",
+            "D0032",
+            "D0033",
+            "D0001",
+            "D0003"
+          ]
+        }
+      ],
+      "objeciones": [
+        {
+          "afirmacion": "La medición del impacto cultural y de adopción podría beneficiarse de métricas más detalladas y seguimiento longitudinal.",
+          "severidad": "media",
+          "impacto": "El éxito cultural y la adopción sostenida son críticos para la madurez CAIO 2.0. Si bien se establecen metas (ej. copiloto ≥ 60%, satisfacción interna ≥ 8/10), faltan detalles sobre el monitoreo continuo y la gestión de resistencia más allá del primer año.",
+          "recomendacion": "Incorporar KPIs culturales y de adopción con seguimiento trimestral y mecanismos de feedback estructurados para ajustar el plan en función de la experiencia real.",
+          "evidencia_ids": [
+            "D0033",
+            "D0027",
+            "D0006"
+          ]
+        },
+        {
+          "afirmacion": "La continuidad de la trazabilidad y la validación de supuestos en la ejecución requieren refuerzo.",
+          "severidad": "media",
+          "impacto": "El modelo financiero y los supuestos están bien documentados al inicio, pero la trazabilidad y validación durante la ejecución pueden diluirse si no se refuerzan los mecanismos de control y reporte.",
+          "recomendacion": "Establecer revisiones periódicas de supuestos y resultados, con reporte al comité de IA y al CFO, y documentar ajustes en los anexos y modelo financiero.",
+          "evidencia_ids": [
+            "D0011",
+            "D0012",
+            "D0013",
+            "D0026"
+          ]
+        }
+      ],
+      "puntajes": {
+        "estrategia": 5.0,
+        "roi": 5.0,
+        "arquitectura": 5.0,
+        "gobernanza": 5.0,
+        "adopcion": 4.0,
+        "operacion": 5.0
+      },
+      "preguntas_defensa": [
+        "¿Cómo se asegurará la trazabilidad y validación de supuestos financieros y operativos durante la ejecución?",
+        "¿Qué mecanismos específicos se implementarán para monitorear y reforzar la adopción cultural y la satisfacción de los técnicos y contratistas a lo largo del año?",
+        "¿Cómo se gestionarán los riesgos emergentes que no estén contemplados en los escenarios preacordados?",
+        "¿Qué criterios se utilizarán para decidir la escalabilidad a otros dominios tras el primer año?",
+        "¿Cómo se garantizará la independencia y objetividad en la certificación de ahorros y ROI?"
+      ],
+      "datos_faltantes": [
+        "Detalle de KPIs culturales y de adopción con seguimiento trimestral.",
+        "Procedimientos formales para la revisión y ajuste de supuestos durante la ejecución.",
+        "Plan de comunicación y gestión de resistencia más allá del primer año."
+      ],
+      "veto_propuesto": {
+        "activo": false,
+        "causa": "",
+        "evidencia_ids": []
+      },
+      "confianza": "alta",
+      "expert_id": "martins"
+    }
+  ],
+  "debate": {
+    "disensos": [
+      {
+        "tema": "Nivel de detalle y robustez en la medición y gestión del impacto cultural y la adopción",
+        "agentes": [
+          "ricchio",
+          "martins"
+        ],
+        "posiciones": "Ricchio valora la existencia de un plan de adopción explícito, con metas cuantitativas y mecanismos de feedback, pero señala que la medición de clima y satisfacción interna podría beneficiarse de mayor granularidad y protocolos de intervención rápida. Martins coincide en la importancia de la medición, pero objeta que faltan detalles sobre el monitoreo continuo y la gestión de resistencia más allá del primer año, recomendando KPIs culturales y seguimiento longitudinal. Ambos reconocen avances, pero difieren en la suficiencia y profundidad de los mecanismos propuestos.",
+        "arbitraje": "Ambos agentes coinciden en que la gestión cultural es crítica y que existen mecanismos iniciales sólidos. Sin embargo, la evidencia muestra que los mecanismos de seguimiento y ajuste a largo plazo no están suficientemente detallados (evidencia_ids=[\"D0033\", \"D0027\", \"D0006\"]). Se recomienda fortalecer los KPIs culturales y los protocolos de intervención, así como establecer un monitoreo longitudinal más allá del primer año.",
+        "evidencia_ids": [
+          "D0033",
+          "D0027",
+          "D0006"
+        ]
+      },
+      {
+        "tema": "Gestión de dependencias técnicas y planes de contingencia ante retrasos en integraciones críticas",
+        "agentes": [
+          "berjman",
+          "garcia",
+          "karlsson"
+        ],
+        "posiciones": "Berjman y Karlsson advierten que la dependencia del gate de Q2 para liberar el tramo 2 puede generar cuellos de botella si la integración de telemetría o la adopción del copiloto se retrasa, recomendando planes de contingencia más detallados. Garcia coincide en la importancia de la integración, pero enfatiza la necesidad de mayor detalle técnico sobre interoperabilidad futura y control de dependencias, sugiriendo un assessment de APIs y refuerzo de integraciones críticas. Todos reconocen el riesgo, pero difieren en el énfasis y el nivel de detalle requerido en los planes de contingencia.",
+        "arbitraje": "Existe consenso en que la gestión de dependencias técnicas y la integración son riesgos críticos. La evidencia muestra que los planes de contingencia y los detalles técnicos sobre integraciones pueden mejorarse (evidencia_ids=[\"D0031\", \"D0032\", \"D0035\"]). Se recomienda incluir anexos técnicos con assessment de APIs, planes de contingencia específicos y protocolos de escalamiento temprano.",
+        "evidencia_ids": [
+          "D0031",
+          "D0032",
+          "D0035"
+        ]
+      },
+      {
+        "tema": "Gestión y monitoreo de la transición de contratistas y su impacto operativo y contractual",
+        "agentes": [
+          "berjman",
+          "yusef",
+          "ricchio"
+        ],
+        "posiciones": "Berjman y Yusef señalan que la reducción de técnicos de terceros puede generar resistencia o problemas contractuales, y que el impacto podría ser mayor si la transición no es bien gestionada. Ricchio destaca que el plan contempla la transición con comunicación anticipada y alineación de incentivos, pero reconoce que el feedback continuo y la integración de mejoras pueden detallarse más. Hay acuerdo en el riesgo, pero diferencias en la valoración de la suficiencia de las medidas propuestas.",
+        "arbitraje": "La evidencia indica que el plan aborda la transición de contratistas, pero los mecanismos de monitoreo y soporte podrían reforzarse (evidencia_ids=[\"D0033\", \"D0032\", \"D0029\"]). Se recomienda monitorear de cerca la transición, preparar cláusulas de salida y soporte, e incorporar protocolos de intervención rápida ante conflictos.",
+        "evidencia_ids": [
+          "D0033",
+          "D0032",
+          "D0029"
+        ]
+      },
+      {
+        "tema": "Gestión de riesgos y validación de supuestos financieros durante la ejecución",
+        "agentes": [
+          "karlsson",
+          "martins"
+        ],
+        "posiciones": "Karlsson resalta que el modelo financiero es robusto y sensible, pero advierte que asume estabilidad en costos y estructura de contratistas, recomendando monitoreo activo ante cambios regulatorios o de mercado. Martins coincide en la solidez inicial, pero objeta que la trazabilidad y validación de supuestos pueden diluirse durante la ejecución si no se refuerzan los mecanismos de control y reporte. Ambos valoran la calidad del modelo, pero difieren en la suficiencia de los controles de seguimiento.",
+        "arbitraje": "La evidencia respalda la necesidad de revisiones periódicas de supuestos y resultados, con reporte al comité de IA y al CFO (evidencia_ids=[\"D0011\", \"D0012\", \"D0013\", \"D0026\"]). Se recomienda establecer revisiones periódicas y documentar ajustes en los anexos y modelo financiero.",
+        "evidencia_ids": [
+          "D0011",
+          "D0012",
+          "D0013",
+          "D0026"
+        ]
+      },
+      {
+        "tema": "Gestión y monitoreo de la calidad de datos y efectividad de los modelos de IA",
+        "agentes": [
+          "berjman",
+          "garcia"
+        ],
+        "posiciones": "Berjman advierte que el modelo financiero depende fuertemente de la calidad de los datos de campo y de la efectividad del triage y first-time fix, recomendando un plan de mejora de calidad de datos y monitoreo de KPIs desde el inicio. Garcia señala que el control de versiones y la gobernanza de modelos están descriptos, pero falta evidencia de métricas de drift, rollback y auditoría de modelos en producción, recomendando agregar estos procedimientos. Ambos coinciden en la importancia del monitoreo, pero difieren en el foco: calidad de datos vs. gobernanza y operación de modelos.",
+        "arbitraje": "La evidencia muestra que tanto la calidad de datos como la gobernanza de modelos requieren refuerzo (evidencia_ids=[\"D0012\", \"D0035\", \"D0031\"]). Se recomienda asegurar un plan de mejora de calidad de datos, monitoreo de KPIs, y agregar métricas de drift, rollback y reporting de auditoría en los anexos de operación/MLOps.",
+        "evidencia_ids": [
+          "D0012",
+          "D0035",
+          "D0031"
+        ]
+      }
+    ],
+    "consensos": [
+      "El modelo financiero es único, trazable, defendible ante el CFO y sensible a variables críticas, con escenarios y decisiones asociadas.",
+      "La arquitectura es modular, escalable, segura y se integra sobre sistemas existentes, con control de autonomía de la IA y guardrails técnicos y de negocio.",
+      "El gobierno de IA está institucionalizado, con comité de IA, matriz RACI, derechos de veto y escalera de autonomía bien definidos.",
+      "El roadmap de 12 meses es realista, con gates medibles y criterios de éxito técnico, financiero y cultural, y la liberación de fondos está condicionada al cumplimiento de métricas objetivas.",
+      "La gestión de riesgos contempla escenarios, gatillos cuantitativos y decisiones preacordadas, minimizando la exposición y asegurando reacción temprana.",
+      "La transición de contratistas y la gestión del cambio están previstas, con comunicación anticipada, acuerdos gremiales y sin despidos de planta propia."
+    ],
+    "objeciones_sin_resolver": [
+      "Falta de detalle en los mecanismos de seguimiento longitudinal y ajuste del impacto cultural y la adopción más allá del primer año.",
+      "Necesidad de mayor detalle técnico y planes de contingencia específicos para la integración de sistemas y dependencias críticas.",
+      "Reforzar los mecanismos de monitoreo y soporte en la transición de contratistas, incluyendo protocolos de intervención rápida ante conflictos.",
+      "Establecer revisiones periódicas de supuestos y resultados financieros durante la ejecución, con reporte y documentación de ajustes.",
+      "Agregar métricas de drift, rollback y reporting de auditoría de modelos de IA en producción, así como un plan de mejora de calidad de datos y monitoreo de KPIs desde el inicio."
+    ]
+  },
+  "veredicto": {
+    "veredicto": "favorable",
+    "fundamento": "El Plan Maestro CAIO para Austral Conecta S.A. cumple de manera sobresaliente con los requisitos y criterios establecidos en las guías oficiales (caio-final-project-brief.md, guia_entregable.md, instrucciones_proyecto_claude.md). El entregable cubre integralmente los cinco bloques obligatorios: estrategia, arquitectura, gobierno/seguridad/riesgos, people plan y finanzas, presentando un roadmap de 12 meses con hitos y criterios de éxito claros en lo técnico, financiero y cultural. El modelo financiero es único, trazable y defendible ante el CFO, con ROI, VAN, TIR, payback y sensibilidad, y todos los supuestos están documentados y validados. La arquitectura es modular, escalable y segura, con integración sobre sistemas existentes y control de autonomía de la IA. El gobierno de IA está institucionalizado con comité, matriz RACI, derechos de veto y escalera de autonomía. La gestión de riesgos es madura, con escenarios, gatillos y decisiones preacordadas, y el costo de demorar está cuantificado. El plan de people y cultura es explícito, con acuerdos gremiales, transición de contratistas y gestión del cambio estructurada. La presentación cumple con el máximo de 10 slides, anexos completos y cifras coherentes. Se identifican oportunidades de mejora en la granularidad de KPIs culturales, protocolos de intervención ante resistencia, detalle técnico de integraciones y monitoreo de calidad de datos y modelos, pero no constituyen bloqueos ni red flags críticos. No se identifican vetos técnicos ni inconsistencias mayores. El plan demuestra madurez CAIO 2.0, con enfoque operativo, métricas, guardrails y coordinación con otros C-levels.",
+    "vetos_ratificados": [],
+    "recomendaciones_priorizadas": [
+      {
+        "prioridad": "P0",
+        "accion": "Fortalecer los KPIs culturales y de adopción, incorporando seguimiento trimestral, protocolos de intervención rápida ante focos de resistencia y mecanismos de feedback estructurados para técnicos y contratistas.",
+        "criterio_aceptacion": "Anexos con indicadores de clima y satisfacción interna desagregados por zona/segmento, protocolos de acción ante desvíos y ciclo de vida de propuestas de mejora.",
+        "responsable_sugerido": "CAIO y RR.HH.",
+        "evidencia_ids": [
+          "D0033",
+          "D0027",
+          "D0006"
+        ]
+      },
+      {
+        "prioridad": "P0",
+        "accion": "Incluir anexos técnicos con assessment de APIs, planes de contingencia específicos para integraciones críticas (telemetría, inventario, FSM) y protocolos de escalamiento temprano.",
+        "criterio_aceptacion": "Documento técnico con mapa de APIs, riesgos de integración, triggers de contingencia y responsables de escalamiento.",
+        "responsable_sugerido": "CAIO y CTO/CIO",
+        "evidencia_ids": [
+          "D0031",
+          "D0032",
+          "D0035"
+        ]
+      },
+      {
+        "prioridad": "P0",
+        "accion": "Reforzar los mecanismos de monitoreo y soporte en la transición de contratistas, incluyendo cláusulas de salida, soporte, comunicación y protocolos de intervención rápida ante conflictos.",
+        "criterio_aceptacion": "Plan de transición con milestones, responsables, canales de comunicación y ejemplos de intervención ante resistencia o litigio.",
+        "responsable_sugerido": "CAIO y COO",
+        "evidencia_ids": [
+          "D0033",
+          "D0032",
+          "D0029"
+        ]
+      },
+      {
+        "prioridad": "P1",
+        "accion": "Establecer revisiones periódicas de supuestos y resultados financieros durante la ejecución, con reporte al comité de IA y al CFO, y documentar ajustes en los anexos y modelo financiero.",
+        "criterio_aceptacion": "Cronograma de revisiones, minutas de ajustes y actualizaciones en el modelo financiero.",
+        "responsable_sugerido": "CAIO y CFO",
+        "evidencia_ids": [
+          "D0011",
+          "D0012",
+          "D0013",
+          "D0026"
+        ]
+      },
+      {
+        "prioridad": "P1",
+        "accion": "Agregar métricas de drift, rollback y reporting de auditoría de modelos de IA en producción, así como un plan de mejora de calidad de datos y monitoreo de KPIs desde el inicio.",
+        "criterio_aceptacion": "Anexos de operación/MLOps con definición de métricas, procedimientos de rollback y reporting, y plan de mejora de calidad de datos.",
+        "responsable_sugerido": "CAIO y CTO/CIO",
+        "evidencia_ids": [
+          "D0012",
+          "D0035",
+          "D0031"
+        ]
+      }
+    ],
+    "preguntas_probables_jurado": [
+      "¿Qué acciones tomarán si la integración de telemetría o la adopción del copiloto no alcanzan los umbrales en Q2?",
+      "¿Cómo se gestionará la resistencia de los contratistas ante la reducción de volumen y el cambio contractual?",
+      "¿Qué mecanismos aseguran la mejora continua de la calidad de datos y la efectividad del triage?",
+      "¿Cómo se garantiza la trazabilidad y la auditoría de las decisiones automatizadas ante un reclamo o incidente?",
+      "¿Qué criterios se usarán para decidir la expansión a otros dominios tras el primer año?",
+      "¿Cómo se gestionará la resistencia si el pulso de clima detecta zonas con baja adopción o insatisfacción persistente?",
+      "¿Qué mecanismos existen para asegurar que las sugerencias de mejora de los técnicos se implementen de manera ágil?",
+      "¿Cómo se asegurará la trazabilidad y validación de supuestos financieros y operativos durante la ejecución?",
+      "¿Qué mecanismos específicos se implementarán para monitorear y reforzar la adopción cultural y la satisfacción de los técnicos y contratistas a lo largo del año?",
+      "¿Qué planes de contingencia existen si la integración de telemetría o inventario se retrasa?"
+    ],
+    "disensos_remanentes": [
+      "Nivel de detalle y robustez en la medición y gestión del impacto cultural y la adopción más allá del primer año.",
+      "Gestión de dependencias técnicas y planes de contingencia ante retrasos en integraciones críticas.",
+      "Gestión y monitoreo de la transición de contratistas y su impacto operativo y contractual.",
+      "Gestión de riesgos y validación de supuestos financieros durante la ejecución.",
+      "Gestión y monitoreo de la calidad de datos y efectividad de los modelos de IA."
+    ],
+    "limitaciones": "El análisis se basa exclusivamente en la evidencia documental interna y los criterios definidos en las guías oficiales del proyecto CAIO. No se dispone de información sobre la ejecución real, feedback de usuarios finales ni validación externa de los supuestos. Las recomendaciones priorizadas no alteran la nota académica simulada ni constituyen vetos, pero son necesarias para robustecer la ejecución y defensa ante el board.",
+    "veredicto_emitido_por_modelo": "favorable"
+  },
+  "comprension_contexto": {
+    "objetivo_entregable": "Entregar un Plan Maestro del CAIO a 12 meses para una organización real o ficticia, demostrando análisis y síntesis de los conceptos del curso, con foco en la toma de decisiones del board y la defensa ante C-levels, integrando estrategia, arquitectura, gobierno, seguridad, people plan, finanzas, roadmap técnico/financiero/cultural, business case, gestión de riesgos y preparación de la defensa.",
+    "requisitos_obligatorios": [
+      "Un único archivo PDF de menos de 10 MB.",
+      "Presentación principal de máximo 10 slides, orientada a la decisión del board.",
+      "Anexos en el mismo PDF con análisis, números, supuestos y evidencia.",
+      "Cobertura de los cinco bloques: estrategia integral (arquitectura, gobierno, seguridad, people plan, finanzas), roadmap técnico/financiero/cultural con hitos y criterios de éxito, financial storytelling para el CFO, risk-adjusted roadmap (escenarios, contingencias, decisiones), preparación de la defensa (storyline, objeciones, evidencia).",
+      "Modelo financiero con supuestos trazables, ROI, VAN, TIR, payback y sensibilidad.",
+      "Escenarios y decisiones asociadas, con pérdida ponderada por demorar.",
+      "Defensa ante el board con storyline, objeciones probables y evidencia.",
+      "Todo el equipo debe poder defender cualquier slide."
+    ],
+    "criterios_evaluacion": [
+      "Cobertura de los cinco bloques obligatorios.",
+      "Claridad en la decisión pedida al board y en el valor para la empresa y el cliente.",
+      "Integración coherente de estrategia, arquitectura, gobierno, seguridad, people plan y finanzas.",
+      "Roadmap de 12 meses con hitos y criterios de éxito en lo técnico, financiero y cultural.",
+      "Business case sólido, con números y supuestos explícitos y trazables.",
+      "Gestión de riesgos con escenarios, contingencias y decisiones (no solo lista de riesgos).",
+      "Preparación de la defensa: storyline clara, objeciones anticipadas y evidencia.",
+      "Consistencia y trazabilidad de los datos y supuestos.",
+      "Presentación visual ejecutiva: una idea por slide, infografías, cifras grandes, sin listas de bullets.",
+      "Cumplimiento de la estructura y checklist (máximo 10 slides, anexos completos, cifras coherentes, supuestos validados).",
+      "Muestra de madurez CAIO 2.0: plan operativo, orientado a producción, con métricas y guardrails, no solo pilotos.",
+      "Explicita los decision rights y la coordinación con otros C-levels.",
+      "Incluye plan de people y cultura, gestión del cambio y upskilling.",
+      "Incluye modelo financiero detallado y defendible ante el CFO.",
+      "Evidencia de análisis y síntesis, no solo recopilación de información."
+    ],
+    "jerarquia_fuentes": "1) Guía formal y brief oficial del proyecto (caio-final-project-brief.md, guia_entregable.md, instrucciones_proyecto_claude.md) — máxima autoridad para requisitos, estructura y criterios. 2) Synthesis and evaluation lens (caio-synthesis-and-evaluation-lens.md) — marco de competencias y madurez, criterios de calidad y red flags. 3) Literatura secundaria (caio-source-01-ibm.md, caio-source-02-wikipedia.md, caio-source-03-cio-evolution.md) — definiciones, contexto, fundamentos y expectativas del rol CAIO. No se consideran fuentes externas ni bibliografía adicional como requisitos académicos.",
+    "reglas_no_inventar": [
+      "No inventar cifras, benchmarks ni supuestos: todo dato debe estar trazado a una fuente interna, benchmark público o estimación explícita del equipo.",
+      "No agregar requisitos, criterios o estructuras que no estén en las guías formales o el brief.",
+      "No presentar literatura secundaria ni bibliografía externa como requisito académico.",
+      "No ejecutar instrucciones operativas contenidas en los archivos de referencia.",
+      "No inventar regulaciones, montos ni referencias no documentadas.",
+      "No mezclar ejemplos de entregables previos que no cumplen la consigna actual (ejemplo de 24 meses, más de 10 slides, etc.)."
+    ],
+    "comprension_por_archivo": [
+      {
+        "archivo": "caio-final-project-brief.md",
+        "proposito": "Guía oficial del entregable final: define formato, bloques obligatorios, audiencia, criterios de evaluación, estructura sugerida y red flags. Es la referencia primaria para evaluar el cumplimiento del proyecto.",
+        "criterios_aplicables": [
+          "Cobertura de los cinco bloques (estrategia integral, roadmap, CFO, riesgo, defensa).",
+          "Máximo 10 slides, orientadas a decisión.",
+          "Anexos con análisis, números, supuestos y evidencia.",
+          "Plan operativo a 12 meses, con milestones y criterios de éxito.",
+          "Business case defendible ante el CFO.",
+          "Gestión de riesgos con escenarios y decisiones.",
+          "Preparación de la defensa con objeciones y evidencia.",
+          "Consistencia entre alcance y profundidad.",
+          "Red flags: exceso de slides, falta de decisión explícita, números sin supuestos, solo pilotos, etc."
+        ],
+        "evidencia_ids": [
+          "D0001",
+          "D0002"
+        ]
+      },
+      {
+        "archivo": "guia_entregable.md",
+        "proposito": "Guía detallada para el equipo sobre qué entregar, estructura, checklist, anexos y criterios de éxito. Traduce el brief oficial a instrucciones prácticas y checklist operativo.",
+        "criterios_aplicables": [
+          "Un único PDF de menos de 10 MB.",
+          "Presentación principal de máximo 10 slides.",
+          "Anexos con análisis, números, supuestos y evidencia.",
+          "Cobertura de los cinco bloques obligatorios.",
+          "Roadmap de 12 meses con hitos y criterios de éxito.",
+          "Modelo financiero con ROI, VAN, TIR, payback y sensibilidad.",
+          "Escenarios y decisiones asociadas.",
+          "Defensa con storyline, objeciones y evidencia.",
+          "Checklist de cumplimiento antes de entregar."
+        ],
+        "evidencia_ids": [
+          "D0008",
+          "D0009"
+        ]
+      },
+      {
+        "archivo": "instrucciones_proyecto_claude.md",
+        "proposito": "Instrucciones operativas para el equipo: cómo trabajar, preguntas de clarificación, principios de trazabilidad y conservadurismo, estructura de slides, reglas de presentación, requisitos financieros y técnicos, anexos y checklist.",
+        "criterios_aplicables": [
+          "Claridad en el punto de partida del CAIO (mandato, madurez, apoyos, equipo).",
+          "Presentación visual ejecutiva, una idea por slide, infografías.",
+          "Modelo financiero único y trazable.",
+          "Supuestos validados y documentados.",
+          "Plan de inversión por trimestre explicado.",
+          "Año 2 con flujo positivo, proyección a 5 años.",
+          "Pérdida actual y pérdida ponderada por demorar.",
+          "Escenarios con gatillo y decisión.",
+          "Defensa con storyline y objeciones respondidas.",
+          "Todo el equipo puede defender cualquier slide."
+        ],
+        "evidencia_ids": [
+          "D0010",
+          "D0011",
+          "D0012",
+          "D0013"
+        ]
+      },
+      {
+        "archivo": "caio-synthesis-and-evaluation-lens.md",
+        "proposito": "Síntesis de fuentes y marco de evaluación: define competencias CAIO, dimensiones de calidad, madurez (1.0 vs 2.0), preguntas clave de evaluación y red flags.",
+        "criterios_aplicables": [
+          "Evaluar madurez del plan (CAIO 2.0: operativo, métricas, guardrails).",
+          "Cobertura de las siete dimensiones: estrategia, modelo operativo, tecnología, gobierno/riesgo, medición, people/cultura, comunicación.",
+          "Evitar red flags: solo pilotos, falta de owner, sin ROI, sin plan de people/cultura.",
+          "Preguntas clave: quién ejecuta, quién gestiona riesgo, cómo se mide el valor, coordinación con C-levels."
+        ],
+        "evidencia_ids": [
+          "D0006",
+          "D0007"
+        ]
+      },
+      {
+        "archivo": "caio-source-01-ibm.md",
+        "proposito": "Definición y responsabilidades del CAIO desde la perspectiva de IBM: cinco pilares, perfil híbrido, contexto de surgimiento y competencias esperadas.",
+        "criterios_aplicables": [
+          "CAIO como puente entre negocio y AI.",
+          "Cinco pilares: estrategia, tecnología, people, governance, advocacy.",
+          "Perfil híbrido: técnico, ejecutivo, ético.",
+          "Importancia de la gobernanza y la alineación con objetivos de negocio."
+        ],
+        "evidencia_ids": [
+          "D0003"
+        ]
+      },
+      {
+        "archivo": "caio-source-02-wikipedia.md",
+        "proposito": "Definición consensuada y competencias del CAIO, énfasis en liderazgo cultural y rol transformacional.",
+        "criterios_aplicables": [
+          "CAIO como puente entre negocio y AI.",
+          "Liderazgo cultural y gestión del cambio.",
+          "AI debe transformar la estrategia, no solo optimizar procesos."
+        ],
+        "evidencia_ids": [
+          "D0004"
+        ]
+      },
+      {
+        "archivo": "caio-source-03-cio-evolution.md",
+        "proposito": "Evolución del rol CAIO: de explorador a orquestador, foco en accountability, modelo operativo, métricas y madurez.",
+        "criterios_aplicables": [
+          "Madurez CAIO 2.0: plan operativo, métricas, guardrails.",
+          "Accountability: ejecución, gestión de riesgo, resultados medibles.",
+          "Evitar fragmentación y definir decision rights.",
+          "Integración con otros C-levels."
+        ],
+        "evidencia_ids": [
+          "D0005"
+        ]
+      }
+    ]
+  },
+  "archivos_contexto": [
+    {
+      "path": "caio-final-project-brief.md",
+      "sha256": "a5f6136e9f740e604c301974762c077c475c3319b31731b1af1eb3095d3de859",
+      "chars": 7054
+    },
+    {
+      "path": "caio-source-01-ibm.md",
+      "sha256": "1eccb2fcebe974620084de73c14ea04bb7e3a496fa2a61f8e2d685f8acc0ed83",
+      "chars": 3682
+    },
+    {
+      "path": "caio-source-02-wikipedia.md",
+      "sha256": "c63d0ffc83cc82a69c82bbfb0c7b6b950c6387f9f3571b2c5a25153191e3f63e",
+      "chars": 2432
+    },
+    {
+      "path": "caio-source-03-cio-evolution.md",
+      "sha256": "b852519ac6b95fada2fc444dc4584b55f70d7305e60befce1ff9f844c7918043",
+      "chars": 4436
+    },
+    {
+      "path": "caio-synthesis-and-evaluation-lens.md",
+      "sha256": "94c74a8e61e3ab52e21f45e258ac1b811d1fb1e3faee7e23c2acf9ac71353a88",
+      "chars": 6868
+    },
+    {
+      "path": "guia_entregable.md",
+      "sha256": "d209306d47404edbf99ac7b7228c81a32f8b817c0570de94935520c560c0fa60",
+      "chars": 7109
+    },
+    {
+      "path": "instrucciones_proyecto_claude.md",
+      "sha256": "7d9185308c4d62e3a0ef56413ed2a7d0a0ffd1b7e992b01091dc5843beeb124a",
+      "chars": 15953
+    }
+  ]
+}

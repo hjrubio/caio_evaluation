@@ -1,0 +1,92 @@
+{
+  "disensos": [
+    {
+      "tema": "Nivel de detalle y robustez en la medición y gestión del impacto cultural y la adopción",
+      "agentes": [
+        "ricchio",
+        "martins"
+      ],
+      "posiciones": "Ricchio valora la existencia de un plan de adopción explícito, con metas cuantitativas y mecanismos de feedback, pero señala que la medición de clima y satisfacción interna podría beneficiarse de mayor granularidad y protocolos de intervención rápida. Martins coincide en la importancia de la medición, pero objeta que faltan detalles sobre el monitoreo continuo y la gestión de resistencia más allá del primer año, recomendando KPIs culturales y seguimiento longitudinal. Ambos reconocen avances, pero difieren en la suficiencia y profundidad de los mecanismos propuestos.",
+      "arbitraje": "Ambos agentes coinciden en que la gestión cultural es crítica y que existen mecanismos iniciales sólidos. Sin embargo, la evidencia muestra que los mecanismos de seguimiento y ajuste a largo plazo no están suficientemente detallados (evidencia_ids=[\"D0033\", \"D0027\", \"D0006\"]). Se recomienda fortalecer los KPIs culturales y los protocolos de intervención, así como establecer un monitoreo longitudinal más allá del primer año.",
+      "evidencia_ids": [
+        "D0033",
+        "D0027",
+        "D0006"
+      ]
+    },
+    {
+      "tema": "Gestión de dependencias técnicas y planes de contingencia ante retrasos en integraciones críticas",
+      "agentes": [
+        "berjman",
+        "garcia",
+        "karlsson"
+      ],
+      "posiciones": "Berjman y Karlsson advierten que la dependencia del gate de Q2 para liberar el tramo 2 puede generar cuellos de botella si la integración de telemetría o la adopción del copiloto se retrasa, recomendando planes de contingencia más detallados. Garcia coincide en la importancia de la integración, pero enfatiza la necesidad de mayor detalle técnico sobre interoperabilidad futura y control de dependencias, sugiriendo un assessment de APIs y refuerzo de integraciones críticas. Todos reconocen el riesgo, pero difieren en el énfasis y el nivel de detalle requerido en los planes de contingencia.",
+      "arbitraje": "Existe consenso en que la gestión de dependencias técnicas y la integración son riesgos críticos. La evidencia muestra que los planes de contingencia y los detalles técnicos sobre integraciones pueden mejorarse (evidencia_ids=[\"D0031\", \"D0032\", \"D0035\"]). Se recomienda incluir anexos técnicos con assessment de APIs, planes de contingencia específicos y protocolos de escalamiento temprano.",
+      "evidencia_ids": [
+        "D0031",
+        "D0032",
+        "D0035"
+      ]
+    },
+    {
+      "tema": "Gestión y monitoreo de la transición de contratistas y su impacto operativo y contractual",
+      "agentes": [
+        "berjman",
+        "yusef",
+        "ricchio"
+      ],
+      "posiciones": "Berjman y Yusef señalan que la reducción de técnicos de terceros puede generar resistencia o problemas contractuales, y que el impacto podría ser mayor si la transición no es bien gestionada. Ricchio destaca que el plan contempla la transición con comunicación anticipada y alineación de incentivos, pero reconoce que el feedback continuo y la integración de mejoras pueden detallarse más. Hay acuerdo en el riesgo, pero diferencias en la valoración de la suficiencia de las medidas propuestas.",
+      "arbitraje": "La evidencia indica que el plan aborda la transición de contratistas, pero los mecanismos de monitoreo y soporte podrían reforzarse (evidencia_ids=[\"D0033\", \"D0032\", \"D0029\"]). Se recomienda monitorear de cerca la transición, preparar cláusulas de salida y soporte, e incorporar protocolos de intervención rápida ante conflictos.",
+      "evidencia_ids": [
+        "D0033",
+        "D0032",
+        "D0029"
+      ]
+    },
+    {
+      "tema": "Gestión de riesgos y validación de supuestos financieros durante la ejecución",
+      "agentes": [
+        "karlsson",
+        "martins"
+      ],
+      "posiciones": "Karlsson resalta que el modelo financiero es robusto y sensible, pero advierte que asume estabilidad en costos y estructura de contratistas, recomendando monitoreo activo ante cambios regulatorios o de mercado. Martins coincide en la solidez inicial, pero objeta que la trazabilidad y validación de supuestos pueden diluirse durante la ejecución si no se refuerzan los mecanismos de control y reporte. Ambos valoran la calidad del modelo, pero difieren en la suficiencia de los controles de seguimiento.",
+      "arbitraje": "La evidencia respalda la necesidad de revisiones periódicas de supuestos y resultados, con reporte al comité de IA y al CFO (evidencia_ids=[\"D0011\", \"D0012\", \"D0013\", \"D0026\"]). Se recomienda establecer revisiones periódicas y documentar ajustes en los anexos y modelo financiero.",
+      "evidencia_ids": [
+        "D0011",
+        "D0012",
+        "D0013",
+        "D0026"
+      ]
+    },
+    {
+      "tema": "Gestión y monitoreo de la calidad de datos y efectividad de los modelos de IA",
+      "agentes": [
+        "berjman",
+        "garcia"
+      ],
+      "posiciones": "Berjman advierte que el modelo financiero depende fuertemente de la calidad de los datos de campo y de la efectividad del triage y first-time fix, recomendando un plan de mejora de calidad de datos y monitoreo de KPIs desde el inicio. Garcia señala que el control de versiones y la gobernanza de modelos están descriptos, pero falta evidencia de métricas de drift, rollback y auditoría de modelos en producción, recomendando agregar estos procedimientos. Ambos coinciden en la importancia del monitoreo, pero difieren en el foco: calidad de datos vs. gobernanza y operación de modelos.",
+      "arbitraje": "La evidencia muestra que tanto la calidad de datos como la gobernanza de modelos requieren refuerzo (evidencia_ids=[\"D0012\", \"D0035\", \"D0031\"]). Se recomienda asegurar un plan de mejora de calidad de datos, monitoreo de KPIs, y agregar métricas de drift, rollback y reporting de auditoría en los anexos de operación/MLOps.",
+      "evidencia_ids": [
+        "D0012",
+        "D0035",
+        "D0031"
+      ]
+    }
+  ],
+  "consensos": [
+    "El modelo financiero es único, trazable, defendible ante el CFO y sensible a variables críticas, con escenarios y decisiones asociadas.",
+    "La arquitectura es modular, escalable, segura y se integra sobre sistemas existentes, con control de autonomía de la IA y guardrails técnicos y de negocio.",
+    "El gobierno de IA está institucionalizado, con comité de IA, matriz RACI, derechos de veto y escalera de autonomía bien definidos.",
+    "El roadmap de 12 meses es realista, con gates medibles y criterios de éxito técnico, financiero y cultural, y la liberación de fondos está condicionada al cumplimiento de métricas objetivas.",
+    "La gestión de riesgos contempla escenarios, gatillos cuantitativos y decisiones preacordadas, minimizando la exposición y asegurando reacción temprana.",
+    "La transición de contratistas y la gestión del cambio están previstas, con comunicación anticipada, acuerdos gremiales y sin despidos de planta propia."
+  ],
+  "objeciones_sin_resolver": [
+    "Falta de detalle en los mecanismos de seguimiento longitudinal y ajuste del impacto cultural y la adopción más allá del primer año.",
+    "Necesidad de mayor detalle técnico y planes de contingencia específicos para la integración de sistemas y dependencias críticas.",
+    "Reforzar los mecanismos de monitoreo y soporte en la transición de contratistas, incluyendo protocolos de intervención rápida ante conflictos.",
+    "Establecer revisiones periódicas de supuestos y resultados financieros durante la ejecución, con reporte y documentación de ajustes.",
+    "Agregar métricas de drift, rollback y reporting de auditoría de modelos de IA en producción, así como un plan de mejora de calidad de datos y monitoreo de KPIs desde el inicio."
+  ]
+}

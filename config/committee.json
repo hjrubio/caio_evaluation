@@ -1,0 +1,22 @@
+{
+  "name": "MOE CAIO — Comité de Evaluación",
+  "language": "es",
+  "minimum_passing_score": 80,
+  "conditional_score": 65,
+  "dimensions": [
+    {"id":"estrategia","name":"Estrategia y alineación de negocio","weight":20},
+    {"id":"roi","name":"Valor económico y ROI","weight":15},
+    {"id":"arquitectura","name":"Arquitectura e ingeniería de IA","weight":20},
+    {"id":"gobernanza","name":"Gobernanza, seguridad y riesgos","weight":15},
+    {"id":"adopcion","name":"Personas y adopción","weight":15},
+    {"id":"operacion","name":"Implementación, operación y métricas","weight":15}
+  ],
+  "experts": [
+    {"id":"berjman","name":"Experto inspirado en Demian Berjman","specialty":"Estrategia tecnológica, escalabilidad, engineering leadership","lead":["estrategia"],"secondary":["operacion"]},
+    {"id":"garcia","name":"Experto inspirado en Damián García","specialty":"Ingeniería de IA generativa, agentes, evaluaciones, LLMOps, confiabilidad","lead":["arquitectura"],"secondary":["gobernanza"]},
+    {"id":"karlsson","name":"Experto inspirado en Matías Karlsson","specialty":"Producto, arquitectura, priorización, propuesta de valor y trade-offs","lead":["roi"],"secondary":["arquitectura"]},
+    {"id":"ricchio","name":"Experto inspirado en Hernán Ricchio","specialty":"Cambio organizacional, liderazgo, talento, cultura y adopción","lead":["adopcion"],"secondary":["estrategia"]},
+    {"id":"yusef","name":"Experto inspirado en Martín Yusef","specialty":"Factibilidad, procesos, entrega incremental, indicadores y operación","lead":["operacion"],"secondary":["roi"]},
+    {"id":"martins","name":"Experto inspirado en Ulises Martins","specialty":"Gobernanza CAIO, riesgo empresarial, valor de negocio y defensa ejecutiva","lead":["gobernanza"],"secondary":["estrategia","roi"]}
+  ]
+}
