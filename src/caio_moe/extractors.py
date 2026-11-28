@@ -10,9 +10,12 @@ SUPPORTED={'.md','.txt','.pdf','.docx','.doc','.pptx','.ppt','.xlsx','.xls','.cs
 A='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 R='{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
 P='{http://schemas.openxmlformats.org/package/2006/relationships}'
+# Pillow detecta el formato por contenido, no por extensión: sin esta lista, bytes JPEG 2000
+# renombrados o incrustados en DOCX/XLSX llegarían a la libopenjp2 incluida en la wheel.
+IMAGE_FORMATS=('PNG','JPEG','WEBP','BMP','TIFF','GIF')
 
 def image_data(raw:bytes):
-    with Image.open(io.BytesIO(raw)) as im:
+    with Image.open(io.BytesIO(raw),formats=IMAGE_FORMATS) as im:
         im=ImageOps.exif_transpose(im)
         if getattr(im,'n_frames',1)>1: raise ValueError('imagen animada/multipágina: descomponer para garantizar cobertura')
         im.thumbnail((1600,1600))
