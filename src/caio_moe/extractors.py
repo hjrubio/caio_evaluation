@@ -2,7 +2,7 @@
 Las imágenes se interpretan con un modelo multimodal remoto, nunca con OCR silencioso.
 """
 from __future__ import annotations
-import base64, csv, hashlib, io, json, pathlib, re, subprocess, tempfile, zipfile
+import base64, csv, errno, hashlib, io, json, os, pathlib, re, stat, subprocess, tempfile, zipfile
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageOps
 
@@ -10,6 +10,22 @@ SUPPORTED={'.md','.txt','.pdf','.docx','.doc','.pptx','.ppt','.xlsx','.xls','.cs
 A='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 R='{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
 P='{http://schemas.openxmlformats.org/package/2006/relationships}'
+NOFOLLOW_FILE=os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_NOCTTY|os.O_CLOEXEC
+
+def read_fd(fd:int, name:str)->bytes:
+    """Lee un descriptor ya abierto; solo se aceptan archivos regulares."""
+    with os.fdopen(fd,'rb') as fh:
+        if not stat.S_ISREG(os.fstat(fh.fileno()).st_mode): raise ValueError(f'{name}: no es un archivo regular')
+        return fh.read()
+
+def open_nofollow(name, *, dir_fd=None, display=None)->int:
+    try: return os.open(name,NOFOLLOW_FILE,dir_fd=dir_fd)
+    except OSError as exc:
+        if exc.errno==errno.ELOOP: raise ValueError(f'Enlace simbólico no permitido: {display or name}') from None
+        raise
+
+def read_nofollow(path:pathlib.Path)->bytes:
+    return read_fd(open_nofollow(path),str(path))
 
 def image_data(raw:bytes):
     with Image.open(io.BytesIO(raw)) as im:
@@ -25,18 +41,17 @@ def vision(raw:bytes, name:str, use_vision, image_budget:list):
     image_budget[0]-=1
     return use_vision(image_data(raw),name)
 
-def csv_text(path):
-    raw=path.read_bytes()
+def csv_text(raw:bytes):
     try: t=raw.decode('utf-8-sig')
     except UnicodeDecodeError: t=raw.decode('cp1252')
     dialect=csv.Sniffer().sniff(t[:8192],delimiters=',;\t|') if t.strip() else csv.excel
     rows=list(csv.reader(io.StringIO(t),dialect))
     return '\n'.join(f'[FILA {i}] '+' | '.join(f'{j+1}:{c}' for j,c in enumerate(row)) for i,row in enumerate(rows,1))
 
-def xlsx_text(path):
+def xlsx_text(raw:bytes):
     """Lectura OOXML sin evaluación de fórmulas: solo cache Excel y expresión original."""
     out=[]
-    with zipfile.ZipFile(path) as z:
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
         if 'xl/workbook.xml' not in z.namelist(): raise ValueError('XLSX sin workbook.xml')
         strings=[]
         if 'xl/sharedStrings.xml' in z.namelist():
@@ -76,16 +91,16 @@ def xlsx_text(path):
             out.append('[ADVERTENCIA] Tablas dinámicas: se extraen solo los valores almacenados en hojas; no se recalculan ni validan los pivotes.')
     return '\n'.join(out)
 
-def docx_text(path, use_vision, budget):
+def docx_text(raw:bytes, use_vision, budget):
     from docx import Document
-    doc=Document(path)
+    doc=Document(io.BytesIO(raw))
     out=[]
     for p in doc.paragraphs:
         if p.text.strip(): out.append(p.text)
     for i,table in enumerate(doc.tables,1):
         out.append(f'[TABLA {i}]')
         for row in table.rows: out.append(' | '.join(c.text for c in row.cells))
-    with zipfile.ZipFile(path) as z:
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
         images=[n for n in z.namelist() if n.startswith('word/media/') and not n.endswith('/')]
         for name in images:
             out.append('[IMAGEN '+name+'] '+vision(z.read(name),name,use_vision,budget))
@@ -93,27 +108,32 @@ def docx_text(path, use_vision, budget):
             raise ValueError('DOCX con objetos incrustados no examinados: exportar/adjuntar originales')
     return '\n'.join(out)
 
-def pdf_text(path,use_vision,budget):
+def pdf_text(raw:bytes,label:str,use_vision,budget):
     import fitz
     out=[]
-    with fitz.open(path) as pdf:
+    with fitz.open(stream=raw,filetype='pdf') as pdf:
         for i,page in enumerate(pdf,1):
             out.append(f'[PÁGINA {i}]\n'+page.get_text(sort=True))
             pix=page.get_pixmap(matrix=fitz.Matrix(1.6,1.6),alpha=False)
-            out.append('[INSPECCIÓN VISUAL PÁGINA '+str(i)+'] '+vision(pix.tobytes('png'),f'{path.name} página {i}',use_vision,budget))
+            out.append('[INSPECCIÓN VISUAL PÁGINA '+str(i)+'] '+vision(pix.tobytes('png'),f'{label} página {i}',use_vision,budget))
     return '\n'.join(out)
 
-def office_to_pdf(path):
+def office_to_pdf(raw:bytes, name:str):
+    """LibreOffice recibe una copia privada de los bytes ya leídos, nunca la ruta de la entrega."""
+    suffix=pathlib.PurePath(name).suffix.lower()
     with tempfile.TemporaryDirectory(prefix='caio_office_') as temp:
-        proc=subprocess.run(['libreoffice','-env:UserInstallation=file://'+temp+'/profile','--headless','--convert-to','pdf','--outdir',temp,str(path.resolve())],capture_output=True,text=True,timeout=180)
-        pdf=pathlib.Path(temp)/(path.stem+'.pdf')
-        if proc.returncode or not pdf.exists(): raise ValueError('No se pudo renderizar '+str(path)+' con LibreOffice: '+proc.stderr[-500:])
-        yield pdf
+        source=pathlib.Path(temp)/'entrada'; target=pathlib.Path(temp)/'salida'
+        source.mkdir(mode=0o700); target.mkdir(mode=0o700)
+        copy=source/('documento'+suffix)
+        with os.fdopen(os.open(copy,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW|os.O_CLOEXEC,0o600),'wb') as fh: fh.write(raw)
+        proc=subprocess.run(['libreoffice','-env:UserInstallation=file://'+temp+'/profile','--headless','--convert-to','pdf','--outdir',str(target),str(copy)],capture_output=True,text=True,timeout=180)
+        pdf=target/'documento.pdf'
+        if proc.returncode or not pdf.is_file(): raise ValueError('No se pudo renderizar '+name+' con LibreOffice: '+proc.stderr[-500:])
+        yield read_nofollow(pdf)
 
-def pptx_text(path,use_vision,budget):
+def pptx_text(raw:bytes,name:str,use_vision,budget):
     from pptx import Presentation
-    from contextlib import contextmanager
-    pres=Presentation(path)
+    pres=Presentation(io.BytesIO(raw))
     out=[]
     for i,slide in enumerate(pres.slides,1):
         out.append(f'[DIAPOSITIVA {i}]')
@@ -128,26 +148,28 @@ def pptx_text(path,use_vision,budget):
             try: out.append('[NOTAS] '+slide.notes_slide.notes_text_frame.text)
             except AttributeError: pass
     # Inspección del aspecto de cada diapositiva para imágenes, gráficos, SmartArt y diagramas.
-    for pdf in office_to_pdf(path):
-        out.append(pdf_text(pdf,use_vision,budget))
+    for pdf in office_to_pdf(raw,name):
+        out.append(pdf_text(pdf,pathlib.PurePath(name).stem+'.pdf',use_vision,budget))
     return '\n'.join(out)
 
-def extract(path:pathlib.Path,use_vision,budget:list):
-    ext=path.suffix.lower()
-    if ext in ('.md','.txt'): return path.read_text(encoding='utf-8-sig')
-    if ext in ('.csv','.tsv'): return csv_text(path)
-    if ext=='.pdf': return pdf_text(path,use_vision,budget)
-    if ext=='.docx': return docx_text(path,use_vision,budget)
+def extract(path:pathlib.Path,use_vision,budget:list,data:bytes|None=None):
+    """Extrae `data` (bytes ya leídos) usando el nombre de `path`; sin `data` abre `path` sin seguir enlaces."""
+    if data is None: data=read_nofollow(path)
+    path=pathlib.PurePath(path); ext=path.suffix.lower()
+    if ext in ('.md','.txt'): return io.TextIOWrapper(io.BytesIO(data),encoding='utf-8-sig').read()
+    if ext in ('.csv','.tsv'): return csv_text(data)
+    if ext=='.pdf': return pdf_text(data,path.name,use_vision,budget)
+    if ext=='.docx': return docx_text(data,use_vision,budget)
     if ext=='.xlsx':
-        base=xlsx_text(path)
-        with zipfile.ZipFile(path) as z:
+        base=xlsx_text(data)
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
             for name in z.namelist():
                 if name.startswith('xl/media/') and not name.endswith('/'):
                     base+='\n[IMAGEN DE EXCEL '+name+'] '+vision(z.read(name),name,use_vision,budget)
         return base
-    if ext=='.pptx': return pptx_text(path,use_vision,budget)
+    if ext=='.pptx': return pptx_text(data,path.name,use_vision,budget)
     if ext in ('.doc','.ppt','.xls'):
-        for pdf in office_to_pdf(path): return pdf_text(pdf,use_vision,budget)
+        for pdf in office_to_pdf(data,path.name): return pdf_text(pdf,path.stem+'.pdf',use_vision,budget)
     if ext in ('.png','.jpg','.jpeg','.webp','.bmp','.tif','.tiff','.gif'):
-        return '[IMAGEN '+path.name+'] '+vision(path.read_bytes(),path.name,use_vision,budget)
+        return '[IMAGEN '+path.name+'] '+vision(data,path.name,use_vision,budget)
     raise ValueError('Formato no permitido: '+ext)
