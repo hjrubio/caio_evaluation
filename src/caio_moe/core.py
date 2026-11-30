@@ -35,7 +35,7 @@ def corpus(folder: pathlib.Path, max_chars: int, per_chunk: int = 5000, max_imag
     manifests=[]
     for p in files:
         name=str(p.relative_to(folder)); data=p.read_bytes()
-        try: raw=extract(p,vision_caption,budget)
+        try: raw=extract(p,vision_caption,budget,data)
         except Exception as exc: raise ValueError(f'Extracción de {name} falló; evaluación detenida: {exc}') from exc
         if not raw.strip(): raise ValueError(f'{name}: documento vacío o no interpretable; evaluación detenida')
         if len(raw)>remaining: raise ValueError(f'{name}: límite de contexto excedido; utilice --max-chars mayor, no se permite truncar')
