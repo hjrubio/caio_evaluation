@@ -93,13 +93,27 @@ def docx_text(path, use_vision, budget):
             raise ValueError('DOCX con objetos incrustados no examinados: exportar/adjuntar originales')
     return '\n'.join(out)
 
+PAGE_ZOOM=1.6
+MAX_PAGE_PIXELS=8_000_000
+
+def page_pixmap(page,label):
+    import fitz
+    matrix=fitz.Matrix(PAGE_ZOOM,PAGE_ZOOM)
+    rect=fitz.Rect(page.rect)
+    # Same fz_round_rect sizing MuPDF uses to allocate the pixmap; the render is clipped to this rect.
+    bbox=(rect*matrix).irect
+    pixels=max(0,bbox.x1-bbox.x0)*max(0,bbox.y1-bbox.y0)
+    if pixels>MAX_PAGE_PIXELS:
+        raise ValueError(f'{label}: render de {pixels} píxeles supera el límite de {MAX_PAGE_PIXELS}; no se permite evaluación parcial')
+    return page.get_pixmap(matrix=matrix,clip=rect,alpha=False)
+
 def pdf_text(path,use_vision,budget):
     import fitz
     out=[]
     with fitz.open(path) as pdf:
         for i,page in enumerate(pdf,1):
             out.append(f'[PÁGINA {i}]\n'+page.get_text(sort=True))
-            pix=page.get_pixmap(matrix=fitz.Matrix(1.6,1.6),alpha=False)
+            pix=page_pixmap(page,f'{path.name} página {i}')
             out.append('[INSPECCIÓN VISUAL PÁGINA '+str(i)+'] '+vision(pix.tobytes('png'),f'{path.name} página {i}',use_vision,budget))
     return '\n'.join(out)
 
